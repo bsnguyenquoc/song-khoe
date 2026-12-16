@@ -5,82 +5,312 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087f75">
 <title>SỐNG KHỎE - Chăm sóc sức khỏe gia đình</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f8f7;color:#243b3a}
-header{background:linear-gradient(135deg,#087f75,#16a085);color:white;padding:32px 20px;text-align:center}
-header h1{font-size:32px;margin:0 0 10px}
-header p{margin:7px 0;line-height:1.6}
-.container{max-width:1000px;margin:25px auto;padding:0 16px}
-.welcome{background:white;padding:25px;border-radius:16px;text-align:center;box-shadow:0 3px 14px #0000000c}
-.welcome h2{color:#087f75;margin-top:0}
-.section-title{margin:28px 0 15px;color:#087f75}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.card{background:white;padding:22px 18px;border-radius:14px;box-shadow:0 3px 12px #0000000a;border:1px solid #e5efed}
-.card .icon{font-size:30px}
-.card h3{color:#087f75;margin:12px 0 8px}
-.card p{font-size:14px;line-height:1.6;color:#647775;margin:0}
-.note{margin-top:25px;background:#e5f4f0;padding:18px;border-radius:12px;line-height:1.7;font-size:14px}
-footer{text-align:center;padding:25px;color:#71827f;font-size:13px}
+:root {
+  --green: #087f75;
+  --green-dark: #06645d;
+  --green-light: #e8f5f2;
+  --blue: #2476a5;
+  --text: #243b3a;
+  --muted: #687c79;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f8f7;
+  color: var(--text);
+}
+
+header {
+  background: linear-gradient(135deg, #087f75, #159c88);
+  color: white;
+  padding: 34px 18px;
+  text-align: center;
+}
+
+.logo {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 12px;
+  border: 2px solid #ffffffaa;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.logo svg {
+  width: 36px;
+  height: 36px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+header p {
+  margin: 9px 0 0;
+  line-height: 1.6;
+}
+
+.container {
+  width: min(1050px, 100%);
+  margin: 28px auto;
+  padding: 0 18px;
+}
+
+.welcome {
+  background: white;
+  border-radius: 18px;
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: 0 4px 18px #183c3510;
+}
+
+.welcome h2 {
+  color: var(--green-dark);
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+.welcome p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.section-heading {
+  margin: 32px 0 17px;
+  font-size: 21px;
+  color: var(--green-dark);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e3eeeb;
+  border-radius: 16px;
+  padding: 23px 19px;
+  box-shadow: 0 3px 12px #183c3508;
+}
+
+.icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.icon svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card h3 {
+  color: var(--green-dark);
+  margin: 15px 0 9px;
+  font-size: 18px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #edf4f3;
+  color: #52716b;
+  font-size: 12px;
+}
+
+.principles {
+  margin-top: 26px;
+  background: #e8f5f2;
+  border-radius: 16px;
+  padding: 22px;
+  line-height: 1.8;
+}
+
+.principles h3 {
+  color: var(--green-dark);
+  margin-top: 0;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px 15px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  header h1 { font-size: 28px; }
+}
+
+@media (max-width: 430px) {
+  .grid { grid-template-columns: 1fr; }
+  .card { padding: 20px; }
+  .welcome h2 { font-size: 21px; }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>SỐNG KHỎE</h1>
-<p>Chăm sóc sức khỏe cá nhân và gia đình</p>
-<p>Chủ động - An toàn - Khoa học - Nhân văn</p>
+  <div class="logo">
+    <svg viewBox="0 0 40 40" fill="none" stroke="white"
+      stroke-width="2.5" stroke-linecap="round">
+      <path d="M20 34S5 25 5 14a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 11-15 20-15 20Z"/>
+      <path d="M10 20h7l3-6 4 12 3-6h4"/>
+    </svg>
+  </div>
+  <h1>SỐNG KHỎE</h1>
+  <p>Chăm sóc sức khỏe cá nhân và gia đình</p>
+  <p>Chủ động - An toàn - Khoa học - Nhân văn</p>
 </header>
 
 <main class="container">
-<section class="welcome">
-<h2>Chào mừng bạn đến với SỐNG KHỎE</h2>
-<p>Nền tảng hỗ trợ theo dõi, quản lý và nâng cao sức khỏe cho mỗi cá nhân và gia đình.</p>
-</section>
 
-<h2 class="section-title">CÁC CHỨC NĂNG CHÍNH</h2>
-<section class="grid">
-<div class="card">
-<div class="icon">👤</div>
-<h3>Hồ sơ sức khỏe</h3>
-<p>Quản lý thông tin sức khỏe cá nhân và các thành viên trong gia đình.</p>
-</div>
-<div class="card">
-<div class="icon">❤️</div>
-<h3>Theo dõi sức khỏe</h3>
-<p>Ghi nhận huyết áp, nhịp tim, cân nặng và các chỉ số sức khỏe.</p>
-</div>
-<div class="card">
-<div class="icon">💊</div>
-<h3>Thuốc và điều trị</h3>
-<p>Quản lý thông tin thuốc, lịch sử sử dụng và quá trình điều trị.</p>
-</div>
-<div class="card">
-<div class="icon">🏥</div>
-<h3>Khám chữa bệnh</h3>
-<p>Lưu trữ thông tin khám bệnh, xét nghiệm và chẩn đoán.</p>
-</div>
-<div class="card">
-<div class="icon">📚</div>
-<h3>Kiến thức sức khỏe</h3>
-<p>Tiếp cận kiến thức y khoa khoa học, có kiểm chứng và dễ hiểu.</p>
-</div>
-<div class="card">
-<div class="icon">👨‍👩‍👧‍👦</div>
-<h3>Sức khỏe gia đình</h3>
-<p>Hỗ trợ theo dõi và chăm sóc sức khỏe các thành viên trong gia đình.</p>
-</div>
-</section>
+  <section class="welcome">
+    <h2>Chào mừng bạn đến với SỐNG KHỎE</h2>
+    <p>
+      Đồng hành cùng bạn trong việc theo dõi, quản lý
+      và chăm sóc sức khỏe mỗi ngày.
+      Vì sức khỏe của bạn và những người thân yêu.
+    </p>
+  </section>
 
-<div class="note">
-<strong>Nguyên tắc hoạt động</strong><br>
-SỐNG KHỎE hướng đến cung cấp thông tin sức khỏe đáng tin cậy, bảo vệ quyền riêng tư, tôn trọng người dùng và hỗ trợ chăm sóc sức khỏe một cách an toàn, nhân văn.
-<br><br>
-Lưu ý: Ứng dụng hỗ trợ quản lý thông tin và tham khảo sức khỏe, không thay thế việc thăm khám, chẩn đoán và điều trị của nhân viên y tế.
-</div>
+  <h2 class="section-heading">CÁC LĨNH VỰC CHĂM SÓC SỨC KHỎE</h2>
+
+  <section class="grid">
+
+    <article class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="7" r="4"/>
+          <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+          <path d="M9 15h6"/>
+        </svg>
+      </div>
+      <h3>Hồ sơ sức khỏe</h3>
+      <p>Quản lý thông tin cá nhân và hồ sơ sức khỏe của các thành viên trong gia đình.</p>
+      <span class="status">Đang xây dựng</span>
+    </article>
+
+    <article class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M20.8 8.6c0 5.2-8.8 11-8.8 11S3.2 13.8 3.2 8.6A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.3Z"/>
+          <path d="M5 12h4l2-4 3 8 2-4h3"/>
+        </svg>
+      </div>
+      <h3>Theo dõi sức khỏe</h3>
+      <p>Ghi nhận huyết áp, nhịp tim, cân nặng và các chỉ số sức khỏe định kỳ.</p>
+      <span class="status">Đang xây dựng</span>
+    </article>
+
+    <article class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M10 3H7a4 4 0 0 0-4 4v3a4 4 0 0 0 4 4h3"/>
+          <path d="M14 3h3a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4h-3"/>
+          <path d="M8 3v11M16 3v11"/>
+          <path d="M8 14a4 4 0 0 0 8 0"/>
+          <path d="M12 18v3"/>
+        </svg>
+      </div>
+      <h3>Thuốc và điều trị</h3>
+      <p>Lưu thông tin thuốc, lịch sử sử dụng và quá trình điều trị.</p>
+      <span class="status">Đang xây dựng</span>
+    </article>
+
+    <article class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 3v5a6 6 0 0 0 12 0V3"/>
+          <path d="M4 3h4M16 3h4"/>
+          <path d="M12 14v3a4 4 0 0 0 8 0v-1"/>
+          <circle cx="20" cy="14" r="1"/>
+        </svg>
+      </div>
+      <h3>Khám chữa bệnh</h3>
+      <p>Lưu trữ lịch sử khám bệnh, kết quả xét nghiệm và thông tin chẩn đoán.</p>
+      <span class="status">Đang xây dựng</span>
+    </article>
+
+    <article class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5Z"/>
+          <path d="M4 4.5v17M8 6h8M8 10h8M8 14h5"/>
+        </svg>
+      </div>
+      <h3>Kiến thức sức khỏe</h3>
+      <p>Cung cấp thông tin y khoa có kiểm chứng, dễ hiểu và hữu ích trong đời sống.</p>
+      <span class="status">Đang xây dựng</span>
+    </article>
+
+    <article class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="7" r="3"/>
+          <circle cx="17" cy="9" r="2.5"/>
+          <path d="M2.5 20v-2a6.5 6.5 0 0 1 13 0v2"/>
+          <path d="M15 15a5 5 0 0 1 6.5 5"/>
+        </svg>
+      </div>
+      <h3>Sức khỏe gia đình</h3>
+      <p>Hỗ trợ theo dõi và chăm sóc sức khỏe cho các thành viên trong gia đình.</p>
+      <span class="status">Đang xây dựng</span>
+    </article>
+
+  </section>
+
+  <section class="principles">
+    <h3>Nguyên tắc hoạt động</h3>
+    SỐNG KHỎE hướng đến sự an toàn, khoa học, bảo mật,
+    tôn trọng quyền riêng tư và lấy con người làm trung tâm.
+    <br><br>
+    <strong>Lưu ý:</strong> Ứng dụng hỗ trợ quản lý và tham khảo
+    thông tin sức khỏe, không thay thế việc thăm khám,
+    chẩn đoán và điều trị của nhân viên y tế.
+  </section>
+
 </main>
 
 <footer>
-© 2026 SỐNG KHỎE | Chủ động chăm sóc sức khỏe mỗi ngày
+  © 2026 SỐNG KHỎE<br>
+  Chủ động chăm sóc sức khỏe mỗi ngày
 </footer>
+
 </body>
 </html>
