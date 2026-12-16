@@ -4,16 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087f75">
-<title>SỐNG KHỎE - Chăm sóc sức khỏe gia đình</title>
+<meta name="description" content="SỐNG KHỎE - Chăm sóc sức khỏe cá nhân và gia đình. Chủ động, an toàn, khoa học và nhân văn.">
+<title>SỐNG KHỎE - Chăm sóc sức khỏe cá nhân và gia đình</title>
 
 <style>
 :root {
-  --green: #087f75;
-  --green-dark: #06645d;
-  --green-light: #e8f5f2;
-  --blue: #2476a5;
-  --text: #243b3a;
-  --muted: #687c79;
+  --green: #07877d;
+  --green-dark: #06665f;
+  --green-light: #e8f6f3;
+  --blue: #287eb4;
+  --blue-light: #eaf3fa;
+  --text: #203b3b;
+  --muted: #687d7b;
   --white: #ffffff;
 }
 
@@ -21,37 +23,40 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f8f7;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f3f8f7;
   color: var(--text);
 }
 
 header {
-  background: linear-gradient(135deg, #087f75, #159c88);
+  background: linear-gradient(135deg, #075f68, #078d83 58%, #27a995);
   color: white;
-  padding: 34px 18px;
   text-align: center;
+  padding: 38px 18px 42px;
 }
 
-.logo {
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 12px;
-  border: 2px solid #ffffffaa;
-  border-radius: 18px;
+.brand-mark {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 15px;
   display: grid;
   place-items: center;
+  border-radius: 30px;
+  background: #ffffff18;
+  border: 1px solid #ffffff65;
+  box-shadow: 0 8px 24px #003f3b35;
 }
 
-.logo svg {
-  width: 36px;
-  height: 36px;
+.brand-mark svg {
+  width: 88px;
+  height: 88px;
 }
 
 header h1 {
   margin: 0;
-  font-size: 32px;
-  letter-spacing: 1px;
+  font-size: 34px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
 }
 
 header p {
@@ -59,76 +64,95 @@ header p {
   line-height: 1.6;
 }
 
+.tagline {
+  font-size: 14px;
+  opacity: .94;
+  letter-spacing: .3px;
+}
+
 .container {
-  width: min(1050px, 100%);
-  margin: 28px auto;
-  padding: 0 18px;
+  width: min(1080px, 100%);
+  margin: 30px auto;
+  padding: 0 20px;
 }
 
 .welcome {
   background: white;
-  border-radius: 18px;
-  padding: 30px 22px;
+  border-radius: 22px;
+  padding: 34px 24px;
   text-align: center;
-  box-shadow: 0 4px 18px #183c3510;
+  box-shadow: 0 5px 22px #183c3510;
+  border: 1px solid #e7f0ee;
 }
 
 .welcome h2 {
   color: var(--green-dark);
-  margin: 0 0 12px;
-  font-size: 24px;
+  margin: 0 0 13px;
+  font-size: 25px;
 }
 
 .welcome p {
-  max-width: 650px;
+  max-width: 680px;
   margin: auto;
-  line-height: 1.8;
+  line-height: 1.85;
   color: var(--muted);
+  font-size: 16px;
 }
 
 .section-heading {
-  margin: 32px 0 17px;
+  margin: 36px 0 19px;
   font-size: 21px;
   color: var(--green-dark);
+  letter-spacing: .3px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
+  gap: 19px;
 }
 
 .card {
   background: white;
-  border: 1px solid #e3eeeb;
-  border-radius: 16px;
-  padding: 23px 19px;
-  box-shadow: 0 3px 12px #183c3508;
+  border: 1px solid #e1eeeb;
+  border-radius: 19px;
+  padding: 24px 21px;
+  box-shadow: 0 4px 15px #183c3509;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px #183c3518;
 }
 
 .icon {
-  width: 54px;
-  height: 54px;
+  width: 66px;
+  height: 66px;
   display: grid;
   place-items: center;
-  border-radius: 15px;
-  background: var(--green-light);
-  color: var(--green);
+  border-radius: 19px;
+  background: linear-gradient(145deg, #e5f5f2, #edf5fb);
+  border: 1px solid #dcefeb;
 }
 
 .icon svg {
-  width: 30px;
-  height: 30px;
+  width: 43px;
+  height: 43px;
   fill: none;
-  stroke: currentColor;
+  stroke: var(--green);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+.icon .blue {
+  stroke: var(--blue);
+}
+
 .card h3 {
   color: var(--green-dark);
-  margin: 15px 0 9px;
+  margin: 17px 0 9px;
   font-size: 18px;
 }
 
@@ -136,49 +160,58 @@ header p {
   margin: 0;
   color: var(--muted);
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 .status {
   display: inline-block;
-  margin-top: 14px;
-  padding: 5px 10px;
+  margin-top: 15px;
+  padding: 6px 11px;
   border-radius: 20px;
-  background: #edf4f3;
+  background: #edf5f3;
   color: #52716b;
   font-size: 12px;
 }
 
 .principles {
-  margin-top: 26px;
-  background: #e8f5f2;
-  border-radius: 16px;
-  padding: 22px;
-  line-height: 1.8;
+  margin-top: 28px;
+  background: linear-gradient(135deg, #e7f5f2, #edf5fa);
+  border: 1px solid #dcece8;
+  border-radius: 19px;
+  padding: 25px;
+  line-height: 1.85;
+  color: #405d59;
 }
 
 .principles h3 {
   color: var(--green-dark);
-  margin-top: 0;
+  margin: 0 0 10px;
+  font-size: 19px;
 }
 
 footer {
   text-align: center;
   color: var(--muted);
-  padding: 25px 15px;
+  padding: 28px 15px;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
-  header h1 { font-size: 28px; }
 }
 
-@media (max-width: 430px) {
-  .grid { grid-template-columns: 1fr; }
-  .card { padding: 20px; }
+@media (max-width: 480px) {
+  header { padding: 30px 15px 34px; }
+  header h1 { font-size: 29px; }
+  .brand-mark { width: 90px; height: 90px; }
+  .brand-mark svg { width: 76px; height: 76px; }
+  .container { padding: 0 14px; margin: 20px auto; }
+  .grid { grid-template-columns: 1fr; gap: 14px; }
+  .card { padding: 21px; }
+  .welcome { padding: 27px 19px; }
   .welcome h2 { font-size: 21px; }
+  .section-heading { font-size: 19px; }
 }
 </style>
 </head>
@@ -186,16 +219,27 @@ footer {
 <body>
 
 <header>
-  <div class="logo">
-    <svg viewBox="0 0 40 40" fill="none" stroke="white"
-      stroke-width="2.5" stroke-linecap="round">
-      <path d="M20 34S5 25 5 14a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 11-15 20-15 20Z"/>
-      <path d="M10 20h7l3-6 4 12 3-6h4"/>
+  <div class="brand-mark">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 87C39 77 13 59 13 35C13 19 32 11 45 25L50 31L55 25C68 11 87 19 87 35C87 59 61 77 50 87Z"
+            stroke="white" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="38" cy="42" r="7" fill="#B9F1DC"/>
+      <circle cx="62" cy="42" r="7" fill="#B9E5FA"/>
+      <circle cx="50" cy="34" r="8" fill="white"/>
+      <path d="M25 64C26 53 31 49 38 49C43 49 47 53 48 60"
+            stroke="#B9F1DC" stroke-width="4" stroke-linecap="round"/>
+      <path d="M75 64C74 53 69 49 62 49C57 49 53 53 52 60"
+            stroke="#B9E5FA" stroke-width="4" stroke-linecap="round"/>
+      <path d="M50 49V68M41 58H59"
+            stroke="white" stroke-width="5" stroke-linecap="round"/>
+      <path d="M29 72C37 79 44 83 50 87C56 83 63 79 71 72"
+            stroke="white" stroke-width="3" stroke-linecap="round"/>
     </svg>
   </div>
+
   <h1>SỐNG KHỎE</h1>
   <p>Chăm sóc sức khỏe cá nhân và gia đình</p>
-  <p>Chủ động - An toàn - Khoa học - Nhân văn</p>
+  <p class="tagline">Chủ động - An toàn - Khoa học - Nhân văn</p>
 </header>
 
 <main class="container">
@@ -213,12 +257,15 @@ footer {
 
   <section class="grid">
 
+    <!-- HỒ SƠ SỨC KHỎE -->
     <article class="card">
       <div class="icon">
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="7" r="4"/>
-          <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
-          <path d="M9 15h6"/>
+        <svg viewBox="0 0 48 48">
+          <rect x="22" y="7" width="19" height="29" rx="3" class="blue"/>
+          <path d="M27 15H36M27 21H36M27 27H33" class="blue"/>
+          <circle cx="14" cy="15" r="6"/>
+          <path d="M4 38C4 30 8 25 14 25C20 25 24 30 24 38"/>
+          <path d="M11 33H17M14 30V36"/>
         </svg>
       </div>
       <h3>Hồ sơ sức khỏe</h3>
@@ -226,11 +273,12 @@ footer {
       <span class="status">Đang xây dựng</span>
     </article>
 
+    <!-- THEO DÕI SỨC KHỎE -->
     <article class="card">
       <div class="icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M20.8 8.6c0 5.2-8.8 11-8.8 11S3.2 13.8 3.2 8.6A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.3Z"/>
-          <path d="M5 12h4l2-4 3 8 2-4h3"/>
+        <svg viewBox="0 0 48 48">
+          <path d="M24 40S6 29 6 17C6 7 19 4 24 14C29 4 42 7 42 17C42 29 24 40 24 40Z"/>
+          <path d="M10 24H18L22 16L28 31L32 24H39" class="blue"/>
         </svg>
       </div>
       <h3>Theo dõi sức khỏe</h3>
@@ -238,14 +286,13 @@ footer {
       <span class="status">Đang xây dựng</span>
     </article>
 
+    <!-- THUỐC VÀ ĐIỀU TRỊ -->
     <article class="card">
       <div class="icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M10 3H7a4 4 0 0 0-4 4v3a4 4 0 0 0 4 4h3"/>
-          <path d="M14 3h3a4 4 0 0 1 4 4v3a4 4 0 0 1-4 4h-3"/>
-          <path d="M8 3v11M16 3v11"/>
-          <path d="M8 14a4 4 0 0 0 8 0"/>
-          <path d="M12 18v3"/>
+        <svg viewBox="0 0 48 48">
+          <path d="M15 9C19 5 26 5 30 9L39 18C43 22 43 29 39 33L33 39C29 43 22 43 18 39L9 30C5 26 5 19 9 15Z"/>
+          <path d="M15 33L33 15" class="blue"/>
+          <path d="M11 19L29 37" stroke="#8BCFC1" stroke-width="1.5"/>
         </svg>
       </div>
       <h3>Thuốc và điều trị</h3>
@@ -253,13 +300,15 @@ footer {
       <span class="status">Đang xây dựng</span>
     </article>
 
+    <!-- KHÁM CHỮA BỆNH -->
     <article class="card">
       <div class="icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M6 3v5a6 6 0 0 0 12 0V3"/>
-          <path d="M4 3h4M16 3h4"/>
-          <path d="M12 14v3a4 4 0 0 0 8 0v-1"/>
-          <circle cx="20" cy="14" r="1"/>
+        <svg viewBox="0 0 48 48">
+          <path d="M10 8V18C10 25 15 29 22 29C29 29 34 25 34 18V8"/>
+          <path d="M6 8H14M30 8H38"/>
+          <path d="M22 29V34C22 39 26 42 31 42C36 42 40 39 40 34V32" class="blue"/>
+          <circle cx="40" cy="29" r="3" class="blue"/>
+          <path d="M22 12V19M18.5 15.5H25.5" stroke="#8BCFC1" stroke-width="2.5"/>
         </svg>
       </div>
       <h3>Khám chữa bệnh</h3>
@@ -267,11 +316,15 @@ footer {
       <span class="status">Đang xây dựng</span>
     </article>
 
+    <!-- KIẾN THỨC SỨC KHỎE -->
     <article class="card">
       <div class="icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5Z"/>
-          <path d="M4 4.5v17M8 6h8M8 10h8M8 14h5"/>
+        <svg viewBox="0 0 48 48">
+          <path d="M24 14C19 9 11 8 5 11V38C12 35 19 36 24 41C29 36 36 35 43 38V11C37 8 29 9 24 14Z"/>
+          <path d="M24 14V41"/>
+          <path d="M11 17C15 16 18 17 20 19M11 24C15 23 18 24 20 26" class="blue"/>
+          <path d="M29 18H36M29 24H36" class="blue"/>
+          <path d="M33 5V13M29 9H37" stroke="#07877d" stroke-width="2.5"/>
         </svg>
       </div>
       <h3>Kiến thức sức khỏe</h3>
@@ -279,13 +332,18 @@ footer {
       <span class="status">Đang xây dựng</span>
     </article>
 
+    <!-- SỨC KHỎE GIA ĐÌNH -->
     <article class="card">
       <div class="icon">
-        <svg viewBox="0 0 24 24">
-          <circle cx="9" cy="7" r="3"/>
-          <circle cx="17" cy="9" r="2.5"/>
-          <path d="M2.5 20v-2a6.5 6.5 0 0 1 13 0v2"/>
-          <path d="M15 15a5 5 0 0 1 6.5 5"/>
+        <svg viewBox="0 0 48 48">
+          <path d="M24 43C14 38 5 29 5 19C5 10 15 5 24 13C33 5 43 10 43 19C43 29 34 38 24 43Z"
+                class="blue"/>
+          <circle cx="24" cy="19" r="5"/>
+          <circle cx="13" cy="23" r="4" class="blue"/>
+          <circle cx="35" cy="23" r="4" class="blue"/>
+          <path d="M15 36C15 30 19 27 24 27C29 27 33 30 33 36"/>
+          <path d="M6 35C6 30 9 28 13 28M42 35C42 30 39 28 35 28"
+                class="blue"/>
         </svg>
       </div>
       <h3>Sức khỏe gia đình</h3>
