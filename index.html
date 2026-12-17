@@ -47,23 +47,22 @@ header {
   box-shadow: 0 6px 24px rgba(4, 86, 94, 0.16);
 }
 
-.logo-box {
-  width: 112px;
-  height: 112px;
+.logo-3d {
+  width: 108px;
+  height: 108px;
   margin: 0 auto 14px;
   border-radius: 28px;
-  background: var(--white);
-  padding: 6px;
+  background: linear-gradient(145deg, #24b39c, #076b63);
+  border: 2px solid rgba(255, 255, 255, 0.75);
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 26px rgba(0, 52, 49, 0.24);
+  box-shadow: 0 10px 24px rgba(0, 46, 43, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.45);
 }
 
-.logo-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 22px;
+.logo-3d svg {
+  width: 86px;
+  height: 86px;
+  filter: drop-shadow(0 3px 4px rgba(0, 45, 42, 0.25));
 }
 
 header h1 {
@@ -163,22 +162,20 @@ header .tagline {
 }
 
 .icon-3d {
-  width: 72px;
-  height: 72px;
+  width: 68px;
+  height: 68px;
   border-radius: 18px;
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 4px;
+  background: linear-gradient(145deg, #f2fbf9, #e4f1fa);
+  border: 1px solid #cce3de;
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 12px rgba(24, 60, 53, 0.06);
+  box-shadow: 0 6px 14px rgba(24, 60, 53, 0.08), inset 0 2px 3px rgba(255, 255, 255, 0.9);
 }
 
-.icon-3d img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 14px;
+.icon-3d svg {
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 2px 3px rgba(15, 55, 50, 0.16));
 }
 
 .card h3 {
@@ -268,8 +265,8 @@ footer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-  box-shadow: 0 -6px 20px rgba(24, 60, 53, 0.1);
-  z-index: 50;
+  box-shadow: 0 -6px 20px rgba(24, 60, 53, 0.12);
+  z-index: 99;
 }
 
 .bottom-nav a {
@@ -319,8 +316,30 @@ footer {
 <body id="top">
 
 <header>
-  <div class="logo-box">
-    <img src="assets/logo-chinh.png" alt="Logo SỐNG KHỎE">
+  <div class="logo-3d">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="heartGrad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#d8f7ef"/>
+        </linearGradient>
+      </defs>
+      <path d="M50 86C40 78 13 59 13 35C13 18 32 10 45 24L50 30L55 24C68 10 87 18 87 35C87 59 60 78 50 86Z"
+            fill="url(#heartGrad)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="50" cy="36" r="7" fill="#087f75"/>
+      <circle cx="32" cy="44" r="5.5" fill="#189888"/>
+      <circle cx="68" cy="44" r="5.5" fill="#1c6a99"/>
+      <path d="M40 58C41 48 45 44 50 44C55 44 59 48 60 58"
+            stroke="#087f75" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M23 62C24 54 27 51 32 51C36 51 39 54 40 61"
+            stroke="#189888" stroke-width="3" stroke-linecap="round"/>
+      <path d="M60 61C61 54 64 51 68 51C73 51 76 54 77 62"
+            stroke="#1c6a99" stroke-width="3" stroke-linecap="round"/>
+      <path d="M50 49V61M44 55H56"
+            stroke="#055852" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M24 72C33 77 41 81 50 84C59 81 67 77 76 72"
+            stroke="#055852" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
   </div>
 
   <h1>SỐNG KHỎE</h1>
@@ -343,87 +362,25 @@ footer {
 
   <section class="grid">
 
+    <!-- 1. HỒ SƠ SỨC KHỎE -->
     <article class="card">
       <div class="icon-3d">
-        <img src="assets/ho-so-suc-khoe.png" alt="Hồ sơ sức khỏe">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="21" y="7" width="21" height="31" rx="4" fill="#d9eefb" stroke="#1c6a99" stroke-width="2"/>
+          <path d="M26 15H37M26 21H37M26 27H34" stroke="#1c6a99" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="14" cy="15" r="6" fill="#bcebe1" stroke="#087f75" stroke-width="2"/>
+          <path d="M5 39C5 30 9 25 14 25C19 25 23 30 23 39" fill="#e2f6f2" stroke="#087f75" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11 33H17M14 30V36" stroke="#055852" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
       </div>
       <h3>Hồ sơ sức khỏe</h3>
       <p>Quản lý thông tin cá nhân và hồ sơ sức khỏe của các thành viên trong gia đình.</p>
       <span class="status">Đang xây dựng</span>
     </article>
 
+    <!-- 2. THEO DÕI SỨC KHỎE -->
     <article class="card">
       <div class="icon-3d">
-        <img src="assets/theo-doi-suc-khoe.png" alt="Theo dõi sức khỏe">
-      </div>
-      <h3>Theo dõi sức khỏe</h3>
-      <p>Ghi nhận huyết áp, nhịp tim, cân nặng và các chỉ số sức khỏe định kỳ.</p>
-      <span class="status">Đang xây dựng</span>
-    </article>
-
-    <article class="card">
-      <div class="icon-3d">
-        <img src="assets/thuoc-va-dieu-tri.png" alt="Thuốc và điều trị">
-      </div>
-      <h3>Thuốc và điều trị</h3>
-      <p>Lưu thông tin thuốc, lịch sử sử dụng và quá trình điều trị.</p>
-      <span class="status">Đang xây dựng</span>
-    </article>
-
-    <article class="card">
-      <div class="icon-3d">
-        <img src="assets/kham-chua-benh.png" alt="Khám chữa bệnh">
-      </div>
-      <h3>Khám chữa bệnh</h3>
-      <p>Lưu trữ lịch sử khám bệnh, kết quả xét nghiệm và thông tin chẩn đoán.</p>
-      <span class="status">Đang xây dựng</span>
-    </article>
-
-    <article class="card">
-      <div class="icon-3d">
-        <img src="assets/kien-thuc-suc-khoe.png" alt="Kiến thức sức khỏe">
-      </div>
-      <h3>Kiến thức sức khỏe</h3>
-      <p>Cung cấp thông tin y khoa có kiểm chứng, dễ hiểu và hữu ích trong đời sống.</p>
-      <span class="status">Đang xây dựng</span>
-    </article>
-
-    <article class="card">
-      <div class="icon-3d">
-        <img src="assets/suc-khoe-gia-dinh.png" alt="Sức khỏe gia đình">
-      </div>
-      <h3>Sức khỏe gia đình</h3>
-      <p>Hỗ trợ theo dõi và chăm sóc sức khỏe cho các thành viên trong gia đình.</p>
-      <span class="status">Đang xây dựng</span>
-    </article>
-
-  </section>
-
-  <section id="nguyen-tac" class="principles">
-    <h3>Nguyên tắc hoạt động</h3>
-    <p>
-      SỐNG KHỎE hướng đến sự an toàn, khoa học, bảo mật,
-      tôn trọng quyền riêng tư và lấy con người làm trung tâm.
-    </p>
-    <p class="disclaimer">
-      <strong>Lưu ý:</strong> Ứng dụng hỗ trợ quản lý và tham khảo
-      thông tin sức khỏe, không thay thế việc thăm khám,
-      chẩn đoán và điều trị của nhân viên y tế.
-    </p>
-  </section>
-
-</main>
-
-<footer>
-  © 2026 SỐNG KHỎE<br>
-  Chủ động chăm sóc sức khỏe mỗi ngày
-</footer>
-
-<nav class="bottom-nav" aria-label="Điều hướng nhanh">
-  <a href="#top">Trang chủ</a>
-  <a href="#linh-vuc">Lĩnh vực</a>
-  <a href="#nguyen-tac">Nguyên tắc</a>
-</nav>
-
-</body>
-</html>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 41S6 29 6 17C6 7 19 4 24 14C29 4 42 7 42 17C42 29 24 41 24 41Z"
+                fill="#dff4f0" stroke="#087f75
