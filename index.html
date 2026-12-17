@@ -1,1 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075b68">
+  <meta name="description" content="SỐNG KHỎE – Cẩm nang sức khỏe cộng đồng, kiến thức y khoa dễ hiểu và đáng tin cậy.">
+  <title>SỐNG KHỎE | Hiểu đúng – Sống khỏe</title>
+  <style>
+    :root{
+      --navy:#123b56;--teal:#087e83;--teal2:#12a6a0;--mint:#e8f7f4;
+      --ink:#193447;--muted:#617786;--line:#dce9e9;--paper:#f6faf9;
+      --white:#fff;--gold:#e6b85c;--shadow:0 14px 38px rgba(17,62,78,.10);
+      --radius:22px;--max:1160px
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topline{height:5px;background:linear-gradient(90deg,var(--navy),var(--teal2),#8bd8c8)}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,233,233,.9)}
+    .nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-symbol{width:48px;height:48px;flex:none;filter:drop-shadow(0 5px 7px rgba(4,89,101,.18))}
+    .brand-name{font-weight:900;letter-spacing:1.3px;color:var(--navy);font-size:21px;line-height:1.1}
+    .brand-tag{font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-top:5px}
+    .navlinks{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:700;color:#405b69}
+    .navlinks a:hover{color:var(--teal)}
+    .nav-cta{background:var(--teal);color:#fff!important;padding:10px 17px;border-radius:999px}
+    .menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;color:var(--navy)}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#103d59 0%,#087b80 60%,#20aaa0 100%);color:#fff}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+    .hero:before{width:520px;height:520px;right:-110px;top:-250px}
+    .hero:after{width:380px;height:380px;right:30px;top:-170px}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:55px;align-items:center;padding:76px 0 82px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.10);padding:7px 13px;border-radius:99px;font-size:12px;letter-spacing:1.2px;font-weight:700}
+    .eyebrow i{width:7px;height:7px;background:#9ee8d8;border-radius:50%;display:inline-block}
+    h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-1.5px;margin:22px 0 18px}
+    .hero p{max-width:620px;color:rgba(255,255,255,.86);font-size:17px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;transition:.2s}
+    .btn-primary{background:#fff;color:var(--navy);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+    .btn-ghost{border:1px solid rgba(255,255,255,.48);color:#fff}
+    .btn:hover{transform:translateY(-2px)}
+    .hero-art{display:flex;justify-content:center;align-items:center;min-height:270px}
+    .hero-emblem{width:min(290px,80%);aspect-ratio:1;border-radius:38% 62% 52% 48% / 45% 42% 58% 55%;display:grid;place-items:center;
+      background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.45);
+      box-shadow:inset 10px 10px 30px rgba(255,255,255,.18),inset -12px -14px 35px rgba(0,35,55,.15),0 25px 60px rgba(0,35,55,.25)}
+    .hero-emblem svg{width:66%;height:66%;filter:drop-shadow(0 8px 7px rgba(0,30,45,.25))}
+    .section{padding:76px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 38px}
+    .kicker{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+    h2{color:var(--navy);font-size:clamp(28px,3.4vw,39px);line-height:1.2;margin:10px 0 12px;letter-spacing:-.7px}
+    .section-head p{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .topic{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:0 5px 18px rgba(20,70,80,.035);transition:.22s;min-height:220px}
+    .topic:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b8dedd}
+    .topic-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--mint);font-size:25px;margin-bottom:17px}
+    .topic h3{font-size:18px;color:var(--navy);margin:0 0 8px}
+    .topic p{font-size:14px;color:var(--muted);margin:0 0 15px}
+    .topic .more{font-size:13px;color:var(--teal);font-weight:800}
+    .principles{background:#edf6f5}
+    .principle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .principle{padding:24px;background:#fff;border-radius:18px;border:1px solid var(--line)}
+    .principle strong{display:block;color:var(--navy);font-size:16px;margin-bottom:7px}
+    .principle p{margin:0;color:var(--muted);font-size:14px}
+    .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+    .about-card{background:linear-gradient(145deg,#0f5368,#078c88);color:#fff;border-radius:28px;padding:34px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
+    .about-card .big{font-size:45px;font-weight:900;line-height:1.1;letter-spacing:-1px}
+    .about-card p{color:rgba(255,255,255,.82);margin:15px 0 0}
+    .about-copy p{color:var(--muted)}
+    .about-copy ul{padding-left:20px;color:#405b69}
+    .notice{background:#fff8e9;border:1px solid #f1dfb8;border-radius:16px;padding:18px 20px;color:#6c5932;font-size:13px}
+    footer{background:#103b55;color:#fff;padding:42px 0 25px}
+    .footer-row{display:flex;justify-content:space-between;gap:30px;align-items:flex-start}
+    footer .brand-name{color:#fff}footer .brand-tag{color:rgba(255,255,255,.65)}
+    footer p{color:rgba(255,255,255,.72);font-size:13px;max-width:520px}
+    .copyright{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding-top:18px;color:rgba(255,255,255,.55);font-size:12px}
+    @media(max-width:800px){
+      .navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;padding:18px 22px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:15px}
+      .navlinks.open{display:flex}.menu-btn{display:block}
+      .hero-inner{grid-template-columns:1fr;gap:12px;padding:58px 0 55px}.hero-art{min-height:190px}.hero-emblem{width:190px}
+      .grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr;gap:25px}
+    }
+    @media(max-width:560px){
+      .container{width:min(100% - 30px,var(--max))}
+      .nav{min-height:68px}.navlinks{top:68px}
+      .brand-symbol{width:42px;height:42px}.brand-name{font-size:19px}
+      .brand-tag{font-size:9px}
+      .hero-inner{padding:48px 0 42px}h1{font-size:40px}.hero p{font-size:15px}
+      .hero-art{min-height:160px}.hero-emblem{width:155px}
+      .section{padding:56px 0}.grid,.principle-grid{grid-template-columns:1fr}
+      .topic{min-height:0;padding:22px}.footer-row{flex-direction:column}
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Sống Khỏe - Trang chủ">
+        <svg class="brand-symbol" viewBox="0 0 100 100" role="img" aria-label="Biểu tượng Sống Khỏe">
+          <defs>
+            <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#20b9ad"/><stop offset="1" stop-color="#075a78"/>
+            </linearGradient>
+          </defs>
+          <path d="M50 4C25 4 6 23 6 49c0 26 19 46 44 46s44-20 44-46C94 23 75 4 50 4Z" fill="url(#mark)"/>
+          <path d="M32 34c0-13 10-20 21-18 13 2 18 14 12 25-4 7-13 10-15 19" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="49" cy="77" r="5.5" fill="#fff"/>
+          <path d="M18 35c4-13 14-22 27-25" fill="none" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+        </svg>
+        <span><span class="brand-name">SỐNG KHỎE</span><span class="brand-tag">HIỂU ĐÚNG · SỐNG KHỎE</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav class="navlinks" id="navLinks" aria-label="Điều hướng chính">
+        <a href="#top">Trang chủ</a><a href="#chuyen-muc">Chuyên mục</a><a href="#nguyen-tac">Nguyên tắc</a><a href="#gioi-thieu">Giới thiệu</a>
+        <a class="nav-cta" href="#lien-he">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
 
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow"><i></i> CẨM NANG SỨC KHỎE CỘNG ĐỒNG</span>
+          <h1>Hiểu đúng để<br> sống khỏe mỗi ngày.</h1>
+          <p>Cung cấp kiến thức sức khỏe dễ hiểu, có cơ sở khoa học và thiết thực; giúp mỗi người chủ động chăm sóc bản thân và gia đình.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#chuyen-muc">Khám phá chuyên mục <span aria-hidden="true">&nbsp;→</span></a>
+            <a class="btn btn-ghost" href="#gioi-thieu">Tìm hiểu SỐNG KHỎE</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-emblem">
+            <svg viewBox="0 0 100 100">
+              <path d="M31 36c0-15 12-23 24-20 15 3 19 17 11 29-5 7-14 10-16 21" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="50" cy="82" r="6" fill="#fff"/>
+              <path d="M18 53h15l8-16 13 31 9-17h19" fill="none" stroke="#b9fff0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="chuyen-muc">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Kiến thức thiết thực</div>
+          <h2>Chăm sóc sức khỏe toàn diện</h2>
+          <p>Những chủ đề gần gũi, được trình bày rõ ràng để bạn dễ tìm hiểu và áp dụng trong cuộc sống.</p>
+        </div>
+        <div class="grid">
+          <a class="topic" href="#lien-he"><div class="topic-icon">🩺</div><h3>Bệnh lý thường gặp</h3><p>Nhận biết dấu hiệu, yếu tố nguy cơ, hướng thăm khám và điều trị.</p><span class="more">Tìm hiểu thêm →</span></a>
+          <a class="topic" href="#lien-he"><div class="topic-icon">🥗</div><h3>Dinh dưỡng</h3><p>Ăn uống cân bằng, khoa học theo độ tuổi và nhu cầu sức khỏe.</p><span class="more">Tìm hiểu thêm →</span></a>
+          <a class="topic" href="#lien-he"><div class="topic-icon">🏃</div><h3>Vận động & thể chất</h3><p>Hoạt động thể lực phù hợp, duy trì sức bền và phòng bệnh.</p><span class="more">Tìm hiểu thêm →</span></a>
+          <a class="topic" href="#lien-he"><div class="topic-icon">🧠</div><h3>Sức khỏe tinh thần</h3><p>Chăm sóc cảm xúc, giấc ngủ, giảm căng thẳng và cân bằng cuộc sống.</p><span class="more">Tìm hiểu thêm →</span></a>
+          <a class="topic" href="#lien-he"><div class="topic-icon">👨‍👩‍👧‍👦</div><h3>Sức khỏe gia đình</h3><p>Kiến thức chăm sóc sức khỏe cho trẻ em, người trưởng thành và người cao tuổi.</p><span class="more">Tìm hiểu thêm →</span></a>
+          <a class="topic" href="#lien-he"><div class="topic-icon">🛡️</div><h3>Phòng bệnh & dự phòng</h3><p>Tiêm chủng, khám định kỳ, sàng lọc và xây dựng lối sống lành mạnh.</p><span class="more">Tìm hiểu thêm →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section principles" id="nguyen-tac">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Giá trị cốt lõi</div>
+          <h2>Thông tin đúng – Tiếp cận nhân văn</h2>
+          <p>Sức khỏe là hành trình lâu dài. Mọi thông tin cần minh bạch, có trách nhiệm và tôn trọng người đọc.</p>
+        </div>
+        <div class="principle-grid">
+          <div class="principle"><strong>01 · Khoa học và chính xác</strong><p>Ưu tiên kiến thức y khoa có căn cứ, cập nhật và diễn giải rõ giới hạn của bằng chứng.</p></div>
+          <div class="principle"><strong>02 · Dễ hiểu và hữu ích</strong><p>Ngôn ngữ gần gũi, tập trung vào điều người đọc cần biết và có thể thực hiện.</p></div>
+          <div class="principle"><strong>03 · Nhân văn và trách nhiệm</strong><p>Tôn trọng quyền riêng tư, không kỳ thị, không gây hoang mang và không quảng bá điều trị thiếu căn cứ.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gioi-thieu">
+      <div class="container about">
+        <div class="about-card">
+          <div><div class="kicker" style="color:#b9f2e7">SỐNG KHỎE</div><div class="big">Chủ động<br>vì sức khỏe.</div></div>
+          <p>Hiểu biết đúng đắn là nền tảng để đưa ra lựa chọn chăm sóc sức khỏe tốt hơn.</p>
+        </div>
+        <div class="about-copy">
+          <div class="kicker">Về chúng tôi</div>
+          <h2>Một địa chỉ tham khảo sức khỏe đáng tin cậy</h2>
+          <p>SỐNG KHỎE hướng đến việc chia sẻ kiến thức y khoa phổ thông một cách có hệ thống, dễ tiếp cận và phù hợp với cộng đồng.</p>
+          <ul>
+            <li>Tôn trọng các hướng dẫn chuyên môn và nguồn thông tin đáng tin cậy.</li>
+            <li>Phân biệt rõ thông tin tham khảo với tư vấn, chẩn đoán và điều trị cá nhân.</li>
+            <li>Khuyến khích người đọc trao đổi trực tiếp với nhân viên y tế khi cần.</li>
+          </ul>
+          <div class="notice"><strong>Lưu ý y khoa:</strong> Nội dung trên website chỉ nhằm mục đích cung cấp thông tin, không thay thế việc khám bệnh, chẩn đoán hoặc chỉ định điều trị của bác sĩ. Khi có dấu hiệu bất thường hoặc tình trạng khẩn cấp, hãy đến cơ sở y tế phù hợp.</div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="lien-he" style="padding-top:0">
+      <div class="container section-head">
+        <div class="kicker">Kết nối</div><h2>Cùng xây dựng cộng đồng khỏe mạnh</h2>
+        <p>Nội dung và các chuyên mục sẽ tiếp tục được hoàn thiện. Cảm ơn bạn đã đồng hành cùng SỐNG KHỎE.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div class="brand">
+          <svg class="brand-symbol" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 4C25 4 6 23 6 49c0 26 19 46 44 46s44-20 44-46C94 23 75 4 50 4Z" fill="#20aaa0"/>
+            <path d="M32 34c0-13 10-20 21-18 13 2 18 14 12 25-4 7-13 10-15 19" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="49" cy="77" r="5.5" fill="#fff"/>
+          </svg>
+          <span><span class="brand-name">SỐNG KHỎE</span><span class="brand-tag">HIỂU ĐÚNG · SỐNG KHỎE</span></span>
+        </div>
+        <p>Chia sẻ kiến thức sức khỏe có trách nhiệm, khoa học và nhân văn.</p>
+      </div>
+      <div class="copyright">© <span id="year"></span> SỐNG KHỎE. Nội dung được xây dựng với mục tiêu nâng cao hiểu biết sức khỏe cộng đồng.</div>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const opened = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(opened));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
