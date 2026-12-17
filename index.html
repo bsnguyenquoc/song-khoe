@@ -10,136 +10,170 @@
 <style>
 :root {
   --green: #087f75;
-  --green-dark: #06645d;
-  --green-light: #e8f5f2;
-  --blue: #2476a5;
-  --blue-light: #eaf3fa;
-  --text: #243b3a;
-  --muted: #687c79;
+  --green-dark: #055852;
+  --green-light: #e6f4f1;
+  --blue: #1c6a99;
+  --blue-light: #e8f2f9;
+  --text: #1c3130;
+  --muted: #4b615e;
+  --border: #d8e7e4;
   --white: #ffffff;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f4f8f7;
+  font-family: "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  background: #f2f7f6;
   color: var(--text);
+  -webkit-font-smoothing: antialiased;
 }
 
+/* Header nổi bật nhưng vẫn dịu mắt */
 header {
-  background: linear-gradient(135deg, #075f68, #087f75 58%, #159c88);
-  color: white;
-  padding: 34px 18px 38px;
+  background: linear-gradient(135deg, #04565e 0%, #087f75 56%, #139682 100%);
+  color: var(--white);
+  padding: 40px 20px 44px;
   text-align: center;
+  box-shadow: 0 6px 24px rgba(4, 86, 94, 0.16);
 }
 
 .logo {
-  width: 104px;
-  height: 104px;
-  margin: 0 auto 15px;
-  border: 1px solid #ffffff85;
-  border-radius: 28px;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  border-radius: 30px;
   display: grid;
   place-items: center;
-  background: #ffffff16;
-  box-shadow: 0 8px 24px #003f3b25;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 52, 49, 0.22);
 }
 
 .logo svg {
-  width: 88px;
-  height: 88px;
+  width: 94px;
+  height: 94px;
 }
 
 header h1 {
   margin: 0;
-  font-size: 32px;
-  letter-spacing: 1.5px;
+  font-size: 36px;
+  letter-spacing: 2px;
   font-weight: 800;
 }
 
-header p {
-  margin: 9px 0 0;
-  line-height: 1.6;
+header .subtitle {
+  margin: 10px 0 0;
+  font-size: 17px;
+  font-weight: 500;
 }
 
 header .tagline {
+  display: inline-block;
+  margin: 14px auto 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
   font-size: 14px;
-  letter-spacing: .3px;
-  opacity: .94;
+  font-weight: 600;
+  letter-spacing: 0.4px;
 }
 
 .container {
-  width: min(1050px, 100%);
-  margin: 28px auto;
-  padding: 0 18px;
+  width: min(1080px, 100%);
+  margin: 30px auto;
+  padding: 0 20px;
 }
 
+/* Khối chào mừng */
 .welcome {
-  background: white;
-  border-radius: 18px;
-  padding: 30px 22px;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 32px 24px;
   text-align: center;
-  box-shadow: 0 4px 18px #183c3510;
-  border: 1px solid #e8efed;
+  box-shadow: 0 6px 20px rgba(24, 60, 53, 0.06);
+  border: 1px solid var(--border);
 }
 
 .welcome h2 {
   color: var(--green-dark);
   margin: 0 0 12px;
-  font-size: 24px;
+  font-size: 26px;
+  font-weight: 700;
 }
 
 .welcome p {
-  max-width: 650px;
-  margin: auto;
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 17px;
   line-height: 1.8;
   color: var(--muted);
 }
 
 .section-heading {
-  margin: 32px 0 17px;
-  font-size: 21px;
+  margin: 36px 0 18px;
+  font-size: 22px;
+  font-weight: 700;
   color: var(--green-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
+.section-heading::before {
+  content: "";
+  width: 6px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--green);
+}
+
+/* Lưới 6 lĩnh vực */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
+  gap: 20px;
 }
 
 .card {
-  background: white;
-  border: 1px solid #e3eeeb;
-  border-radius: 17px;
-  padding: 23px 19px;
-  box-shadow: 0 3px 12px #183c3508;
-  transition: transform .2s ease, box-shadow .2s ease;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--green);
+  border-radius: 18px;
+  padding: 24px 20px;
+  box-shadow: 0 4px 14px rgba(24, 60, 53, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
 }
 
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px #183c3515;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(24, 60, 53, 0.11);
+  border-top-color: var(--blue);
 }
 
 .icon {
-  width: 62px;
-  height: 62px;
+  width: 64px;
+  height: 64px;
   display: grid;
   place-items: center;
-  border-radius: 17px;
-  background: linear-gradient(145deg, #e5f5f2, #edf5fb);
-  border: 1px solid #dcefeb;
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--green-light), var(--blue-light));
+  border: 1px solid #cce3de;
 }
 
 .icon svg {
-  width: 43px;
-  height: 43px;
+  width: 44px;
+  height: 44px;
   fill: none;
-  stroke: var(--green);
-  stroke-width: 1.8;
+  stroke: var(--green-dark);
+  stroke-width: 2.1;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -149,66 +183,113 @@ header .tagline {
 }
 
 .icon .soft {
-  stroke: #70bdb0;
+  stroke: #0d8a7e;
 }
 
 .card h3 {
   color: var(--green-dark);
-  margin: 15px 0 9px;
-  font-size: 18px;
+  margin: 16px 0 8px;
+  font-size: 19px;
+  font-weight: 700;
 }
 
 .card p {
   margin: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
+  flex-grow: 1;
 }
 
 .status {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: #edf4f3;
-  color: #52716b;
-  font-size: 12px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e6f3f1;
+  border: 1px solid #c6e2dd;
+  color: #065f58;
+  font-size: 13px;
+  font-weight: 600;
 }
 
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0d9488;
+}
+
+/* Nguyên tắc hoạt động */
 .principles {
-  margin-top: 26px;
-  background: linear-gradient(135deg, #e8f5f2, #edf5fa);
-  border: 1px solid #deece8;
-  border-radius: 16px;
-  padding: 22px;
+  margin-top: 32px;
+  background: linear-gradient(135deg, #e6f4f1, #e8f2f9);
+  border: 1px solid #cfe3df;
+  border-left: 5px solid var(--green-dark);
+  border-radius: 18px;
+  padding: 24px 26px;
   line-height: 1.8;
-  color: #405d59;
+  color: var(--text);
 }
 
 .principles h3 {
   color: var(--green-dark);
-  margin-top: 0;
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.principles p {
+  margin: 0;
+  font-size: 15.5px;
+}
+
+.disclaimer {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed #b7d2cd;
+  color: var(--muted);
+  font-size: 15px;
 }
 
 footer {
   text-align: center;
   color: var(--muted);
-  padding: 25px 15px;
-  font-size: 13px;
-  line-height: 1.7;
+  padding: 28px 16px 34px;
+  font-size: 14px;
+  line-height: 1.75;
 }
 
-@media (max-width: 700px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  header h1 { font-size: 28px; }
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  header h1 {
+    font-size: 30px;
+  }
 }
 
-@media (max-width: 430px) {
-  .grid { grid-template-columns: 1fr; }
-  .card { padding: 20px; }
-  .welcome h2 { font-size: 21px; }
-  .logo { width: 92px; height: 92px; }
-  .logo svg { width: 78px; height: 78px; }
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 20px;
+  }
+  .welcome h2 {
+    font-size: 22px;
+  }
+  .logo {
+    width: 96px;
+    height: 96px;
+  }
+  .logo svg {
+    width: 80px;
+    height: 80px;
+  }
 }
 </style>
 </head>
@@ -218,7 +299,7 @@ footer {
 <header>
   <div class="logo">
     <!-- LOGO CHÍNH: GIA ĐÌNH - TRÁI TIM - Y TẾ - BÀN TAY -->
-    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
       <path d="M50 86C40 78 13 59 13 35C13 18 32 10 45 24L50 30L55 24C68 10 87 18 87 35C87 59 60 78 50 86Z"
             stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
 
@@ -247,8 +328,8 @@ footer {
   </div>
 
   <h1>SỐNG KHỎE</h1>
-  <p>Chăm sóc sức khỏe cá nhân và gia đình</p>
-  <p class="tagline">Chủ động - An toàn - Khoa học - Nhân văn</p>
+  <p class="subtitle">Chăm sóc sức khỏe cá nhân và gia đình</p>
+  <p class="tagline">Chủ động • An toàn • Khoa học • Nhân văn</p>
 </header>
 
 <main class="container">
@@ -269,7 +350,7 @@ footer {
     <!-- 1. HỒ SƠ SỨC KHỎE -->
     <article class="card">
       <div class="icon">
-        <svg viewBox="0 0 48 48">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
           <rect x="23" y="6" width="19" height="31" rx="3" class="blue"/>
           <path d="M28 14H37M28 20H37M28 26H34" class="blue"/>
           <circle cx="13" cy="15" r="6"/>
@@ -285,7 +366,7 @@ footer {
     <!-- 2. THEO DÕI SỨC KHỎE -->
     <article class="card">
       <div class="icon">
-        <svg viewBox="0 0 48 48">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
           <path d="M24 41S5 29 5 17C5 6 19 3 24 14C29 3 43 6 43 17C43 29 24 41 24 41Z"/>
           <path d="M8 24H17L21 16L27 32L32 24H40" class="blue"/>
         </svg>
@@ -298,7 +379,7 @@ footer {
     <!-- 3. THUỐC VÀ ĐIỀU TRỊ -->
     <article class="card">
       <div class="icon">
-        <svg viewBox="0 0 48 48">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
           <path d="M15 8C19 4 26 4 30 8L40 18C44 22 44 29 40 33L33 40C29 44 22 44 18 40L8 30C4 26 4 19 8 15Z"/>
           <path d="M15 33L33 15" class="blue"/>
           <path d="M11 19L29 37" class="soft"/>
@@ -312,7 +393,7 @@ footer {
     <!-- 4. KHÁM CHỮA BỆNH -->
     <article class="card">
       <div class="icon">
-        <svg viewBox="0 0 48 48">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
           <path d="M10 7V18C10 25 15 29 22 29C29 29 34 25 34 18V7"/>
           <path d="M6 7H14M30 7H38"/>
           <path d="M22 29V34C22 39 26 42 31 42C36 42 40 39 40 34V31" class="blue"/>
@@ -328,7 +409,7 @@ footer {
     <!-- 5. KIẾN THỨC SỨC KHỎE -->
     <article class="card">
       <div class="icon">
-        <svg viewBox="0 0 48 48">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
           <path d="M24 13C18 8 10 8 4 11V39C11 36 18 37 24 42C30 37 37 36 44 39V11C38 8 30 8 24 13Z"/>
           <path d="M24 13V42"/>
           <path d="M9 18C14 17 18 18 20 20M9 25C14 24 18 25 20 27" class="blue"/>
@@ -342,41 +423,4 @@ footer {
     </article>
 
     <!-- 6. SỨC KHỎE GIA ĐÌNH -->
-    <article class="card">
-      <div class="icon">
-        <svg viewBox="0 0 48 48">
-          <path d="M24 43C14 37 5 29 5 19C5 9 16 5 24 13C32 5 43 9 43 19C43 29 34 37 24 43Z"
-                class="blue"/>
-          <circle cx="24" cy="19" r="5"/>
-          <circle cx="13" cy="23" r="3.5" class="soft"/>
-          <circle cx="35" cy="23" r="3.5" class="soft"/>
-          <path d="M15 36C15 30 19 27 24 27C29 27 33 30 33 36"/>
-          <path d="M6 34C7 30 9 28 13 28M42 34C41 30 39 28 35 28" class="blue"/>
-        </svg>
-      </div>
-      <h3>Sức khỏe gia đình</h3>
-      <p>Hỗ trợ theo dõi và chăm sóc sức khỏe cho các thành viên trong gia đình.</p>
-      <span class="status">Đang xây dựng</span>
-    </article>
-
-  </section>
-
-  <section class="principles">
-    <h3>Nguyên tắc hoạt động</h3>
-    SỐNG KHỎE hướng đến sự an toàn, khoa học, bảo mật,
-    tôn trọng quyền riêng tư và lấy con người làm trung tâm.
-    <br><br>
-    <strong>Lưu ý:</strong> Ứng dụng hỗ trợ quản lý và tham khảo
-    thông tin sức khỏe, không thay thế việc thăm khám,
-    chẩn đoán và điều trị của nhân viên y tế.
-  </section>
-
-</main>
-
-<footer>
-  © 2026 SỐNG KHỎE<br>
-  Chủ động chăm sóc sức khỏe mỗi ngày
-</footer>
-
-</body>
-</html>
+    <article class="card
