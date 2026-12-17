@@ -35,7 +35,7 @@ body {
   line-height: 1.65;
   background: #f2f7f6;
   color: var(--text);
-  padding-bottom: 88px;
+  padding-bottom: 92px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -48,21 +48,23 @@ header {
 }
 
 .logo-3d {
-  width: 108px;
-  height: 108px;
+  width: 112px;
+  height: 112px;
   margin: 0 auto 14px;
-  border-radius: 28px;
-  background: linear-gradient(145deg, #24b39c, #076b63);
-  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 30px;
+  background: linear-gradient(150deg, #2cc4ac 0%, #087f75 55%, #044e48 100%);
+  border: 2px solid rgba(255, 255, 255, 0.8);
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 24px rgba(0, 46, 43, 0.28), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 12px 26px rgba(0, 42, 39, 0.34),
+    inset 0 2px 5px rgba(255, 255, 255, 0.55);
 }
 
 .logo-3d svg {
-  width: 86px;
-  height: 86px;
-  filter: drop-shadow(0 3px 4px rgba(0, 45, 42, 0.25));
+  width: 88px;
+  height: 88px;
+  filter: drop-shadow(0 4px 5px rgba(0, 42, 39, 0.28));
 }
 
 header h1 {
@@ -162,20 +164,23 @@ header .tagline {
 }
 
 .icon-3d {
-  width: 68px;
-  height: 68px;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #f2fbf9, #e4f1fa);
-  border: 1px solid #cce3de;
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #ffffff 0%, #e7f6f3 58%, #d7ebf8 100%);
+  border: 1px solid #c6e0da;
   display: grid;
   place-items: center;
-  box-shadow: 0 6px 14px rgba(24, 60, 53, 0.08), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 8px 16px rgba(16, 56, 51, 0.11),
+    0 2px 0 #b7d7d0,
+    inset 0 2px 3px rgba(255, 255, 255, 0.95);
 }
 
 .icon-3d svg {
-  width: 46px;
-  height: 46px;
-  filter: drop-shadow(0 2px 3px rgba(15, 55, 50, 0.16));
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 3px 3px rgba(12, 52, 47, 0.2));
 }
 
 .card h3 {
@@ -265,8 +270,8 @@ footer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-  box-shadow: 0 -6px 20px rgba(24, 60, 53, 0.12);
-  z-index: 99;
+  box-shadow: 0 -6px 20px rgba(24, 60, 53, 0.14);
+  z-index: 100;
 }
 
 .bottom-nav a {
@@ -319,68 +324,4 @@ footer {
   <div class="logo-3d">
     <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="heartGrad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff"/>
-          <stop offset="100%" stop-color="#d8f7ef"/>
-        </linearGradient>
-      </defs>
-      <path d="M50 86C40 78 13 59 13 35C13 18 32 10 45 24L50 30L55 24C68 10 87 18 87 35C87 59 60 78 50 86Z"
-            fill="url(#heartGrad)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="50" cy="36" r="7" fill="#087f75"/>
-      <circle cx="32" cy="44" r="5.5" fill="#189888"/>
-      <circle cx="68" cy="44" r="5.5" fill="#1c6a99"/>
-      <path d="M40 58C41 48 45 44 50 44C55 44 59 48 60 58"
-            stroke="#087f75" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M23 62C24 54 27 51 32 51C36 51 39 54 40 61"
-            stroke="#189888" stroke-width="3" stroke-linecap="round"/>
-      <path d="M60 61C61 54 64 51 68 51C73 51 76 54 77 62"
-            stroke="#1c6a99" stroke-width="3" stroke-linecap="round"/>
-      <path d="M50 49V61M44 55H56"
-            stroke="#055852" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M24 72C33 77 41 81 50 84C59 81 67 77 76 72"
-            stroke="#055852" stroke-width="3.5" stroke-linecap="round"/>
-    </svg>
-  </div>
-
-  <h1>SỐNG KHỎE</h1>
-  <p class="subtitle">Chăm sóc sức khỏe cá nhân và gia đình</p>
-  <p class="tagline">Chủ động • An toàn • Khoa học • Nhân văn</p>
-</header>
-
-<main class="container">
-
-  <section class="welcome">
-    <h2>Chào mừng bạn đến với SỐNG KHỎE</h2>
-    <p>
-      Đồng hành cùng bạn trong việc theo dõi, quản lý
-      và chăm sóc sức khỏe mỗi ngày.
-      Vì sức khỏe của bạn và những người thân yêu.
-    </p>
-  </section>
-
-  <h2 id="linh-vuc" class="section-heading">CÁC LĨNH VỰC CHĂM SÓC SỨC KHỎE</h2>
-
-  <section class="grid">
-
-    <!-- 1. HỒ SƠ SỨC KHỎE -->
-    <article class="card">
-      <div class="icon-3d">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <rect x="21" y="7" width="21" height="31" rx="4" fill="#d9eefb" stroke="#1c6a99" stroke-width="2"/>
-          <path d="M26 15H37M26 21H37M26 27H34" stroke="#1c6a99" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="14" cy="15" r="6" fill="#bcebe1" stroke="#087f75" stroke-width="2"/>
-          <path d="M5 39C5 30 9 25 14 25C19 25 23 30 23 39" fill="#e2f6f2" stroke="#087f75" stroke-width="2" stroke-linecap="round"/>
-          <path d="M11 33H17M14 30V36" stroke="#055852" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <h3>Hồ sơ sức khỏe</h3>
-      <p>Quản lý thông tin cá nhân và hồ sơ sức khỏe của các thành viên trong gia đình.</p>
-      <span class="status">Đang xây dựng</span>
-    </article>
-
-    <!-- 2. THEO DÕI SỨC KHỎE -->
-    <article class="card">
-      <div class="icon-3d">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 41S6 29 6 17C6 7 19 4 24 14C29 4 42 7 42 17C42 29 24 41 24 41Z"
-                fill="#dff4f0" stroke="#087f75
+        <linearGradient id="logoHeart3D" x1="1
